@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindGuard AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to top, #dfe9f3 0%, #ffffff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      filter: blur(8px) brightness(0.6);
+      z-index: -1;
+    }
+
+    #mainContainer {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: fadeSlide 1.4s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #header {
+      text-align: center;
+      font-size: 2rem;
+      font-family: 'Orbitron', sans-serif;
+      color: #2dd4bf;
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    #chatUI { display: block; background: rgba(255,255,255,0.05); }
+
+    #chat {
+      height: 600px;
+      overflow-y: auto;
+      padding: 20px;
+      scrollbar-width: none;
+    }
+
+    .message { display: flex; margin: 12px 0; animation: fadeIn 0.3s ease-in; }
+    .user, .bot { align-items: flex-start; }
+    .user { justify-content: flex-end; }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0369a1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .bubble {
+      background: rgba(255,255,255,0.2);
+      color: #111827;
+      padding: 14px 18px;
+      border-radius: 18px;
+      max-width: 70%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .user .bubble {
+      background: linear-gradient(to right, #2dd4bf, #60a5fa);
+      color: white;
+    }
+
+    #inputArea {
+      display: flex;
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.1);
+    }
+
+    #userInput {
+      flex: 1;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      outline: none;
+      background: #fffffff0;
+      color: #111;
+    }
+
+    .input-btn, #sendBtn {
+      margin-left: 10px;
+      background: #2dd4bf;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .input-btn:hover, #sendBtn:hover {
+      background: #0d9488;
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      #chat { height: 300px; padding: 12px; }
+      #userInput { font-size: 0.9rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="mainContainer">
+    <div id="header">🌿 MindGuard AI</div>
+
+    <div id="chatUI">
+      <div id="chat"></div>
+
+      <div id="inputArea">
+        <input type="text" id="userInput" placeholder="Type how you feel..." />
+        <button class="input-btn" onclick="startVoiceInput()">🎤</button>
+        <button id="sendBtn" onclick="sendMessage()">📨</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
